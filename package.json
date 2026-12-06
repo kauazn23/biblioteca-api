@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "engines": {
-        "node": ">=18"
+  "node": ">=20.19.0"
     },
     "scripts": {
         "db:up": "docker start biblioteca-api || docker run -d --name biblioteca-api -p 127.0.0.1:27017:27017 -v biblioteca-api-data:/data/db mongo:8",
