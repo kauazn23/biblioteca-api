@@ -5,19 +5,22 @@ let db;
 
 export async function conectar() {
   const uri = process.env.MONGODB_URI;
-  const biblioteca = process.env.MONGODB_DB_NAME;
+  const nomeBanco = process.env.MONGODB_DB_NAME;
 
-  if (!uri || !biblioteca) {
+  if (!uri || !nomeBanco) {
     throw new Error('Defina MONGODB_URI e MONGODB_DB_NAME no arquivo .env.');
   }
 
   client = new MongoClient(uri);
   await client.connect();
-  db = client.db(biblioteca);
+  db = client.db(nomeBanco);
   return db;
 }
 
 export function obterBanco() {
+  if (!db) {
+    throw new Error('Banco não conectado.');
+  }
   return db;
 }
 

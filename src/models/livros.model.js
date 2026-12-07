@@ -5,9 +5,9 @@ function colecao() {
   return obterBanco().collection('livros');
 }
 
-export async function buscarTodas() {
+export async function buscarTodas(filtro = {}) {
 
-  return colecao().find().toArray();
+  return colecao().find(filtro).toArray();
 }
 
 export async function buscarPorId(id) {
@@ -19,9 +19,9 @@ export async function buscarPorId(id) {
   return colecao().findOne({ _id: new ObjectId(id) });
 }
 
-export async function inserir(tarefa) {
+export async function inserir(documento) {
 
-  const resultado = await colecao().insertOne(tarefa);
+  const resultado = await colecao().insertOne(documento);
   return resultado.insertedId;
 }
 
