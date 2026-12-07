@@ -3,7 +3,7 @@ import livrosRoutes from './routes/livros.routes.js';
 import {
   tratarErros,
   tratarRotaNaoEncontrada
-} from './middlewares/erros.middleware.js';
+} from './middlewares/erros.js';
 
 const app = express();
 app.use(express.json());

@@ -6,10 +6,10 @@ export class ErroDeValidacao extends Error {
     this.name = 'ErroDeValidacao'
   }}
 
-  export class ErroDeNaoEncontrado extends Error {
+  export class ErroNaoEncontrado extends Error {
     constructor(mensagem) {
       super(mensagem)
-      this.name = 'ErroDeNaoEncontrado'
+      this.name = 'ErroNaoEncontrado'
     }
   }
 
@@ -37,12 +37,12 @@ export class ErroDeValidacao extends Error {
 
   export async function cadastrarLivro({titulo, autor})
   {
-    if(typeof titulo !== 'string' || titulo.trim()) {
-      throw new ErroDeValidacao('O titulo não pode estar vazio.')
-    }
-    if(typeof autor !== 'string' || autor.trim()) {
-      throw new ErroDeValidacao('O autor não pode estar vazio.')
-    }
+    if (typeof titulo !== 'string' || !titulo.trim()) {
+  throw new ErroDeValidacao('O título não pode estar vazio.');
+}
+if (typeof autor !== 'string' || !autor.trim()) {
+  throw new ErroDeValidacao('O autor não pode estar vazio.');
+}
   
 
   const novoLivro = {
