@@ -1,13 +1,33 @@
-import { listarLivros, cadastrarLivro } from '../services/tarefas.service.js'
+import * as service from '../services/tarefas.service.js'
 
-export function listar(req, res){
-  return res.json(listarLivros())}
+export async function listar(req, res){
+  const filtro = {}
 
-export function cadastrar(req, res){
-  const { titulo, autor } = req.body || {}
-  const resultado = cadastrarLivro(titulo, autor)
+  if (req.query.disponivel !== undefined){
+    if (!['true', 'false'].includes(req.query.disponivel)){
+      throw new service.ErroDeValidacao('Disponivel deve ser true ou false')
+    }
+    filtro.disponivel = req.query.disponivel === 'true'
+  }
 
-  if (resultado.erro){
-    return res.status(400).json({ erro: resultado.erro })}
+  res.json(await service.listarLivros(filtro))}
 
-  return res.status(201).json(resultado.livro)}
+export async function cadastrar(req, res){
+  const livro = await service.cadastrarLivro(req.body ?? {})
+  res.status(201).json(livro)
+}
+
+export async function buscarPorId(req, res){
+  const livro = await service.buscarPorId(req.params.id)
+  res.json(livro)
+}
+
+export async function atualizar(req, res){
+  const livro = await service.atualizarLivro(req.params.id, req.body ?? {})
+  res.json(livro)
+}
+
+export async function remover(req, res){
+  await service.removerLivro(req.params.id)
+  res.status(204).end()
+}

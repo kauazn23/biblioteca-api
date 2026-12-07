@@ -1,9 +1,12 @@
 import { Router } from 'express';
-import { listar, cadastrar } from '../controllers/tarefas.controller.js';
+import * as controller from '../controllers/tarefas.controller.js';
 
 const router = Router();
 
-router.get('/', listar);
-router.post('/', cadastrar);
+router.get('/', controller.listar);
+router.post('/', controller.cadastrar);
+router.get('/:id', controller.buscarPorId);
+router.patch('/:id', controller.atualizar);
+router.delete('/:id', controller.remover);
 
 export default router;
